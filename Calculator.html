@@ -1,0 +1,114 @@
+<html>
+	<head>
+		<title>Calculator</title>
+		<style>
+			table {
+				color:black;
+				background-color:red;
+				align-items:center;
+			}
+			body {
+			/*	display:flex;
+				flex:4;*/
+				text-align: center;
+			}
+			input {
+				
+				color:blue;
+				font-size:5px;	
+			}
+			button {
+			
+				margin:5px;
+				font-size:10px;		
+			}
+		</style> 
+	</head>
+	<body>
+		<table>
+			<tr >
+				<td colspan="2">
+					<input type="text" id="root" disabled>
+				</td>
+				<td>
+					<button onclick="clearSpace()">AC</button>
+				</td>
+				<td>
+					<button onclick="deleteLast()">X</button>
+				</td>
+			<tr/>
+			<tr>
+				<td>
+					<button onclick="append('1')">1</button>
+				</td>
+				<td>
+					<button onclick="append('2')">2</button>
+				</td>
+				<td>
+					<button onclick="append('3')">3</button>
+				</td>
+				<td>
+					<button onclick="append('+')">+</button>
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<button onclick="append('4')">4</button>
+				</td>
+				<td>
+					<button onclick="append('5')">5</button>
+				</td>
+				<td>
+					<button onclick="append('6')">6</button>
+				</td>
+				<td>
+					<button onclick="append('-')">-</button>
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<button onclick="append('7')">7</button>
+				</td>
+				<td>
+					<button onclick="append('8')">8</button>
+				</td>
+				<td>
+					<button onclick="append('9')">9</button>
+				</td>
+				<td>
+					<button onclick="append('*')">*</button>
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<button onclick="append('0')">0</button>
+				</td>
+				<td>
+					<button onclick="append('.')">.</button>
+				</td>
+				<td>
+					<button onclick="calc('=')">=</button>
+				</td>
+				<td>
+					<button onclick="append('/')">/</button>
+				</td>
+			</tr>
+		</table>
+		<script>
+			function append(value){
+				document.getElementById("root").value+=value;
+			}
+			function deleteLast(){
+				var last=document.getElementById("root").value;
+				document.getElementById("root").value=last.slice(0,-1);
+			}
+			function clearSpace(){
+				document.getElementById("root").value="";
+			}
+			function  calc(){
+				var result=eval(document.getElementById("root").value);
+				document.getElementById("root").value=result;
+			}
+		</script>
+	</body>
+</html>
